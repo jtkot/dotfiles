@@ -8,13 +8,6 @@
       ],
       "command": "uvx",
       "disabled": true
-    },
-    "unity": {
-      "args": [
-        "mcp"
-      ],
-      "command": "unity",
-      "disabled": true
     }
   }
 }
