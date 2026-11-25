@@ -7,11 +7,10 @@ function safe_source() {
 
 function prepend_to_path() {
     if [[ -d $1 ]]; then
-        if [[ -n $PATH ]]; then
-            PATH="$1:$PATH"
-            return
-        fi
-        PATH="$1"
+        case ":$PATH:" in
+        *":$1:"*) ;;
+        *) export PATH="$1:$PATH" ;;
+        esac
     fi
 }
 
@@ -74,23 +73,17 @@ if [[ -x $BREW ]]; then
 fi
 unset BREW
 
-if [[ $(command -v pnpm) ]]; then
-    export PNPM_HOME="$HOME/.local/share/pnpm"
-    case ":$PATH:" in
-    ":$PNPM_HOME/bin:"*) ;;
-    *) export PATH="$PNPM_HOME/bin:$PATH" ;;
-    esac
-fi
-
 prepend_to_path "$HOME/.local/bin"
 prepend_to_path "$HOME/.dotnet/tools"
+prepend_to_path "$HOME/.cargo/bin"
+
+if [[ $(command -v pnpm) ]]; then
+    export PNPM_HOME="$HOME/.local/share/pnpm"
+    prepend_to_path "$PNPM_HOME/bin"
+fi
 
 if [[ $(command -v gem) ]]; then
     prepend_to_path "$(gem env gemdir)/bin"
-fi
-
-if [[ $(command -v cargo) ]]; then
-    prepend_to_path "$HOME/.cargo/bin"
 fi
 
 export DOTNET_ROOT="/opt/homebrew/opt/dotnet/libexec"
