@@ -91,6 +91,10 @@ if [[ ! -d $DOTNET_ROOT ]]; then
     unset DOTNET_ROOT
 fi
 
+if [[ -n $HOMEBREW_INSIDE_BUNDLE ]]; then
+    unset BREW_PROMPT_PATH
+fi
+
 if [[ $- == *i* ]]; then
     HISTSIZE=$((2 ** 18))
     HISTCONTROL="ignorespace:erasedups"
