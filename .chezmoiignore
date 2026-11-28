@@ -26,6 +26,7 @@ Library/*
 iCloud Drive
 .hammerspoon
 .docker
+.fm
 
 .local/bin/java_home
 .local/bin/lsregister
