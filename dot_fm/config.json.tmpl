@@ -4,6 +4,7 @@
   "modelProviders" : [
     {
       "headers" : {
+        "Authorization" : "Bearer {{ env "OPENROUTER_FREE_API_KEY" }}",
         "X-OpenRouter-Title" : "fm"
       },
       "name" : "openrouter",
