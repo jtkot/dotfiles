@@ -33,12 +33,15 @@ brew "imagemagick"
 brew "jadx"
 brew "jj"
 brew "jupytext"
+brew "jupyterlab"
 brew "kaitai-struct-compiler"
+brew "librsvg"
 brew "llama.cpp" if OS.linux? # enable per host, not per OS
 brew "lua", link: false
 brew "lua-language-server"
 brew "luajit", link: false
 brew "mas" if OS.mac?
+brew "mcp-inspector"
 brew "mesa" if OS.mac?
 brew "mpv"
 brew "neovim"
@@ -86,6 +89,7 @@ cask "db-browser-for-sqlite"
 cask "font-iosevka-ss14"
 cask "ghostty" if OS.mac?
 cask "helium-browser"
+cask "inkscape"
 cask "kindle-previewer" if OS.mac?
 cask "photocraft"
 cask "ruffle"
