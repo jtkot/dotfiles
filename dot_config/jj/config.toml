@@ -3,11 +3,18 @@
 [merge-tools.vimdiff]
 program = "nvim"
 
+[merge-tools.weave]
+program = "/opt/homebrew/opt/weave/bin/weave-driver"
+merge-args = ["$base", "$left", "$right", "-o", "$output", "-l", "$marker_length", "-p", "$path"]
+merge-conflict-exit-codes = [1]
+merge-tool-edits-conflict-markers = true
+conflict-marker-style = "git"
+
 [ui]
+conflict-marker-style = "git"
 default-command = "log"
 paginate = "never"
-diff-editor = ":builtin"
-merge-editor = "vimdiff"
+merge-editor = "weave"
 
 [user]
 name = "Jan Kot"

@@ -75,6 +75,7 @@ brew "ty"
 brew "typst"
 brew "uv"
 brew "vnu"
+brew "weave", link: false
 brew "yaml-language-server"
 brew "ykman"
 brew "yq"
