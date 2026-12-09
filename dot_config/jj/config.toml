@@ -1,5 +1,12 @@
 #:schema https://jj-vcs.github.io/jj/latest/config-schema.json
 
+[aliases]
+clone = ["git", "clone"]
+fetch = ["git", "fetch"]
+init = ["git", "init"]
+push = ["git", "push"]
+rm = ["file", "untrack"]
+
 [merge-tools.vimdiff]
 program = "nvim"
 
@@ -25,8 +32,3 @@ git-sign-on-push = "~signed() & mine()"
 
 [signing]
 backend = "gpg"
-
-[aliases]
-clone = ["git", "clone"]
-init = ["git", "init"]
-rm = ["file", "untrack"]
