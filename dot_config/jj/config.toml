@@ -22,6 +22,7 @@ conflict-marker-style = "git"
 default-command = "log"
 paginate = "never"
 merge-editor = "weave"
+diff-editor = ":builtin" # set explicitly to hide a hint
 
 [user]
 name = "Jan Kot"
